@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Cuisine Studio — feuille de style
+   Interface moderne, claire, adaptée ordinateur et tablette.
+   ========================================================================== */
+
+:root {
+  --bg: #eef2f7;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --txt: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --danger: #dc2626;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--txt);
+  background: var(--bg);
+}
+
+body { display: flex; flex-direction: column; overflow: hidden; }
+
+/* ---------- Barre d'outils ---------- */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  z-index: 20;
+}
+.brand { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #2563eb, #7c3aed); display: inline-block; }
+
+#projName {
+  width: 170px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.tb-group { display: flex; align-items: center; gap: 6px; }
+.tb-group.views { margin-left: auto; }
+
+button, select {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--txt);
+  cursor: pointer;
+}
+button:hover { background: #f1f5f9; }
+button.primary { background: var(--accent); border-color: var(--accent-dark); color: #fff; }
+button.primary:hover { background: var(--accent-dark); }
+#viewTabs button.active { background: var(--accent); border-color: var(--accent-dark); color: #fff; }
+#zoomVal { min-width: 46px; text-align: center; font-size: 12px; color: var(--muted); }
+
+.panel-toggle { display: none; }
+
+/* ---------- Disposition ---------- */
+#layout { flex: 1; display: flex; min-height: 0; }
+
+aside {
+  background: var(--panel);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+#leftPanel { width: 300px; border-right: 1px solid var(--border); }
+#rightPanel { width: 290px; border-left: 1px solid var(--border); padding: 10px; }
+#rightPanel h2 { margin: 0 0 8px; font-size: 14px; }
+
+#center { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#canvasWrap { flex: 1; position: relative; min-height: 0; }
+#plan { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+
+#hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 11.5px;
+  color: var(--muted);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 95%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Panneau gauche : onglets ---------- */
+#leftTabs { display: flex; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--panel); z-index: 2; }
+#leftTabs button { flex: 1; border: none; border-radius: 0; background: none; padding: 10px 4px; font-size: 12.5px; color: var(--muted); }
+#leftTabs button.active { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+
+.tab-page { padding: 12px; }
+.tab-page h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.tab-page h3:first-child { margin-top: 0; }
+
+.field { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+.field label { font-size: 12.5px; }
+.field input[type="number"], .field input[type="text"], .field input[type="date"], .field select {
+  width: 92px;
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12.5px;
+}
+.field input[type="color"] { width: 40px; height: 28px; padding: 1px; border: 1px solid var(--border); border-radius: 7px; background: #fff; }
+textarea#f-remarks {
+  width: 100%;
+  min-height: 64px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px;
+  resize: vertical;
+}
+
+/* Boutons du catalogue d'éléments */
+.cat-group { margin-bottom: 6px; }
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cat-grid button {
+  text-align: left;
+  font-size: 12px;
+  padding: 8px 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  white-space: normal;
+  line-height: 1.25;
+}
+.cat-grid button:hover { background: #eef2ff; border-color: var(--accent); }
+
+/* Liste des arrivées placées */
+.pt-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  background: #f8fafc;
+}
+.pt-item:hover { border-color: var(--accent); }
+.pt-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.pt-pos { margin-left: auto; color: var(--muted); font-size: 11px; }
+
+/* Cases à cocher d'affichage */
+.opt-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; }
+.opt-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+/* ---------- Panneau droit : sélection ---------- */
+#selBody .muted { color: var(--muted); font-size: 12.5px; }
+#selBody h4 { margin: 10px 0 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.sel-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.sel-actions .danger { color: var(--danger); border-color: #fecaca; }
+.sel-actions .danger:hover { background: #fef2f2; }
+
+/* ---------- Barre des avertissements ---------- */
+#warnBar { border-top: 1px solid var(--border); background: var(--warn-bg); max-height: 34px; overflow: hidden; transition: max-height 0.2s; }
+#warnBar.open { max-height: 220px; overflow-y: auto; }
+#warnToggle {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--warn-border);
+  background: none;
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.badge {
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 11px;
+  padding: 1px 6px;
+}
+.badge.zero { background: #16a34a; }
+#warnList { margin: 0; padding: 6px 14px 10px; list-style: none; }
+#warnList li { padding: 4px 0; font-size: 12.5px; cursor: pointer; }
+#warnList li .lvl { font-weight: 700; margin-right: 6px; }
+#warnList li .lvl.warn { color: #b45309; }
+#warnList li .lvl.info { color: var(--accent); }
+#warnList li:hover { text-decoration: underline; }
+#warnList li.empty { color: var(--muted); cursor: default; }
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 90;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);
+}
+
+/* ---------- Fiche technique (A3 paysage) ---------- */
+#ficheOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  overflow: auto;
+  z-index: 50;
+  padding: 16px;
+}
+.fiche-actions {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  z-index: 2;
+}
+#ficheSheet {
+  width: 400mm;               /* A3 paysage (420 mm - marges) */
+  min-height: 280mm;
+  margin: 0 auto 24px;
+  background: #fff;
+  padding: 10mm;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  font-size: 3.2mm;
+  color: #111;
+}
+#ficheSheet h1 { font-size: 6.5mm; margin: 0; }
+#ficheSheet h3 { font-size: 3.8mm; margin: 4mm 0 1.5mm; border-bottom: 0.3mm solid #999; padding-bottom: 0.8mm; }
+#ficheSheet table { width: 100%; border-collapse: collapse; font-size: 2.9mm; }
+#ficheSheet td, #ficheSheet th { border: 0.25mm solid #bbb; padding: 1mm 1.6mm; text-align: left; }
+#ficheSheet th { background: #f1f5f9; }
+
+.f-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; border-bottom: 0.6mm solid #333; padding-bottom: 3mm; }
+.f-sub { color: #555; font-size: 4mm; margin-top: 1mm; }
+.f-meta td:first-child { font-weight: 600; background: #f8fafc; width: 26mm; }
+
+.f-views { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 4mm; }
+.f-views figure { margin: 0; }
+.f-views img { width: 100%; border: 0.25mm solid #bbb; }
+.f-views figcaption { font-size: 2.8mm; color: #555; text-align: center; padding-top: 0.8mm; }
+
+.f-cols { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 5mm; margin-top: 4mm; }
+.f-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4mm; }
+.f-remarks { white-space: pre-wrap; border: 0.25mm solid #bbb; padding: 1.5mm; min-height: 12mm; font-size: 2.9mm; }
+.f-ok { color: #16a34a; }
+
+/* ---------- Impression : uniquement la fiche, format A3 paysage ---------- */
+@media print {
+  @page { size: A3 landscape; margin: 8mm; }
+  body { overflow: visible; }
+  body > *:not(#ficheOverlay) { display: none !important; }
+  #ficheOverlay { position: static; background: none; padding: 0; overflow: visible; }
+  .fiche-actions { display: none !important; }
+  #ficheSheet { width: auto; min-height: 0; box-shadow: none; margin: 0; padding: 0; }
+}
+
+/* ---------- Responsive (tablette / petit écran) ---------- */
+@media (max-width: 1100px) {
+  .panel-toggle { display: inline-block; }
+  #leftPanel, #rightPanel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    box-shadow: 0 0 30px rgba(15, 23, 42, 0.3);
+    transition: transform 0.2s;
+  }
+  #leftPanel { left: 0; transform: translateX(-105%); }
+  #rightPanel { right: 0; transform: translateX(105%); }
+  #leftPanel.open, #rightPanel.open { transform: translateX(0); }
+  .tb-group.views { margin-left: 0; }
+  #hint { display: none; }
+}

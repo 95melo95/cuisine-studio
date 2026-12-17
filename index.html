@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuisine Studio — Conception de cuisine sur mesure</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== Barre d'outils ===================== -->
+  <header id="toolbar">
+    <div class="brand"><span class="logo"></span>Cuisine Studio</div>
+
+    <input id="projName" type="text" title="Nom du projet" placeholder="Nom du projet">
+
+    <div class="tb-group">
+      <button id="btnNew" title="Créer un nouveau projet">Nouveau</button>
+      <button id="btnSave" title="Enregistrer dans le navigateur">Enregistrer</button>
+      <select id="selOpen" title="Ouvrir un projet enregistré"><option value="">Ouvrir…</option></select>
+      <button id="btnExportJson" title="Exporter le projet en JSON">Export JSON</button>
+      <button id="btnImportJson" title="Importer un projet JSON">Import JSON</button>
+      <button id="btnExportPng" title="Exporter la vue actuelle en PNG">Export PNG</button>
+      <button id="btnFiche" class="primary" title="Générer la fiche technique A3">Fiche technique</button>
+    </div>
+
+    <div class="tb-group views" id="viewTabs">
+      <button data-view="face" class="active">Face</button>
+      <button data-view="dessus">Dessus</button>
+      <button data-view="iso">3D</button>
+      <button data-view="tech">Technique</button>
+      <button data-view="tech-portes">Technique + portes</button>
+    </div>
+
+    <div class="tb-group zoom">
+      <button id="btnZoomOut" title="Zoom arrière">−</button>
+      <span id="zoomVal">100 %</span>
+      <button id="btnZoomIn" title="Zoom avant">+</button>
+      <button id="btnFit" title="Ajuster la vue">Ajuster</button>
+    </div>
+
+    <button id="tglLeft" class="panel-toggle" title="Afficher/masquer les réglages">⚙ Réglages</button>
+    <button id="tglRight" class="panel-toggle" title="Afficher/masquer la sélection">✎ Sélection</button>
+  </header>
+
+  <!-- ===================== Zone principale ===================== -->
+  <main id="layout">
+
+    <!-- Panneau de réglages (gauche) -->
+    <aside id="leftPanel">
+      <nav id="leftTabs">
+        <button data-tab="piece" class="active">Pièce</button>
+        <button data-tab="elements">Éléments</button>
+        <button data-tab="points">Arrivées</button>
+        <button data-tab="affichage">Affichage</button>
+      </nav>
+      <div class="tab-page" id="tab-piece"></div>
+      <div class="tab-page" id="tab-elements" hidden></div>
+      <div class="tab-page" id="tab-points" hidden></div>
+      <div class="tab-page" id="tab-affichage" hidden></div>
+    </aside>
+
+    <!-- Zone centrale : canvas + avertissements -->
+    <section id="center">
+      <div id="canvasWrap">
+        <canvas id="plan"></canvas>
+        <div id="hint">Molette : zoom &bull; Glisser le fond : déplacer la vue &bull; Glisser un meuble : déplacer &bull; Bords bleus : redimensionner &bull; Suppr : effacer &bull; Ctrl+D : dupliquer</div>
+      </div>
+      <div id="warnBar">
+        <button id="warnToggle">⚠ Contrôles automatiques <span id="warnCount" class="badge">0</span></button>
+        <ul id="warnList"></ul>
+      </div>
+    </section>
+
+    <!-- Panneau de configuration de la sélection (droite) -->
+    <aside id="rightPanel">
+      <h2>Sélection</h2>
+      <div id="selBody"></div>
+    </aside>
+  </main>
+
+  <!-- Champs cachés et surcouches -->
+  <input type="file" id="fileJson" accept=".json,application/json" hidden>
+  <div id="toast" hidden></div>
+
+  <!-- ===================== Fiche technique A3 ===================== -->
+  <div id="ficheOverlay" hidden>
+    <div class="fiche-actions">
+      <button id="btnPrint" class="primary">Imprimer / Enregistrer en PDF</button>
+      <button id="btnCloseFiche">Fermer</button>
+    </div>
+    <div id="ficheSheet"></div>
+  </div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/checks.js"></script>
+  <script src="js/fiche.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
